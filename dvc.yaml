@@ -1,0 +1,40 @@
+stages:
+  ingestion:
+    cmd: python src/ingestion.py
+    deps:
+      - src/ingestion.py
+      - data/raw/healthcare-dataset-stroke-data.xls
+    outs:
+      - data/processed/ingested.csv
+
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+      - src/preprocessing.py
+      - data/processed/ingested.csv
+    outs:
+      - data/processed/processed.csv
+
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+      - src/feature_engineering.py
+      - data/processed/processed.csv
+    outs:
+      - data/processed/final.csv
+
+  training:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/final.csv
+    outs:
+      - models/model.pkl
+
+  evaluation:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/model.pkl
+    outs:
+      - reports/metrics.json

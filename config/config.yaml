@@ -1,0 +1,10 @@
+data:
+  raw_path: data/raw/healthcare-dataset-stroke-data.xls
+  processed_path: data/processed/processed.csv
+
+model:
+  test_size: 0.2
+  random_state: 42
+
+training:
+  max_iter: 1000
